@@ -1,0 +1,95 @@
+.fox {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+/* Idle breathing */
+.fox--idle {
+  animation: fox-breathe 3s ease-in-out infinite;
+}
+
+/* Listening - lean forward, ear perked */
+.fox--listening {
+  animation: fox-listen 1.5s ease-in-out infinite;
+}
+
+.fox--listening .fox__ear--right {
+  animation: ear-perk 1s ease-in-out infinite;
+}
+
+/* Happy bounce */
+.fox--happy {
+  animation: fox-bounce 0.6s ease-in-out;
+}
+
+/* Encouraging head tilt */
+.fox--encouraging {
+  animation: fox-tilt 2s ease-in-out infinite;
+}
+
+/* Celebrating - jumping */
+.fox--celebrating {
+  animation: fox-celebrate 0.5s ease-in-out 3;
+}
+
+.fox__tail {
+  transform-origin: 30px 75px;
+  animation: tail-wag 2s ease-in-out infinite;
+}
+
+.fox--happy .fox__tail,
+.fox--celebrating .fox__tail {
+  animation: tail-wag-fast 0.4s ease-in-out infinite;
+}
+
+.fox__star-1 { animation: star-twinkle 1s ease-in-out infinite; }
+.fox__star-2 { animation: star-twinkle 1s ease-in-out infinite 0.25s; }
+.fox__star-3 { animation: star-twinkle 1s ease-in-out infinite 0.5s; }
+.fox__star-4 { animation: star-twinkle 1s ease-in-out infinite 0.75s; }
+
+@keyframes fox-breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes fox-listen {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-2px) rotate(3deg); }
+}
+
+@keyframes fox-bounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-15px) scale(1.05); }
+  60% { transform: translateY(-5px) scale(1); }
+}
+
+@keyframes fox-tilt {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes fox-celebrate {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.1); }
+}
+
+@keyframes tail-wag {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(8deg); }
+  75% { transform: rotate(-8deg); }
+}
+
+@keyframes tail-wag-fast {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@keyframes ear-perk {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
